@@ -1,7 +1,7 @@
 import { Box, Typography } from '@mui/material'
 import { achievements } from '../content'
 import { mono, useTokens } from '../theme'
-import { Eyebrow, Frame, SectionTitle } from './ui'
+import { Eyebrow, Frame, SectionTitle, splitColumns } from './ui'
 
 export function Highlights() {
   const tokens = useTokens()
@@ -9,23 +9,18 @@ export function Highlights() {
   return (
     <Box
       component="section"
+      id="achievements"
       aria-labelledby="highlights-title"
       sx={{
+        scrollMarginTop: { xs: '120px', md: '92px' },
         bgcolor: tokens.band,
         borderTop: '1px solid',
         borderBottom: '1px solid',
         borderColor: tokens.border,
-        py: { xs: '44px', lg: '72px' },
+        py: { xs: '44px', md: '56px', lg: '72px' },
       }}
     >
-      <Frame
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: { xs: '1fr', lg: 'minmax(240px, 420px) minmax(0, 1fr)' },
-          gap: { xs: '20px', lg: '48px' },
-          alignItems: 'start',
-        }}
-      >
+      <Frame sx={splitColumns}>
         <Box>
           <Eyebrow>Highlights</Eyebrow>
           <SectionTitle id="highlights-title">Key achievements</SectionTitle>
@@ -37,7 +32,7 @@ export function Highlights() {
               component="li"
               sx={{
                 display: 'flex',
-                gap: { xs: '13px', lg: '16px' },
+                gap: { xs: '13px', md: '16px' },
                 py: '14px',
                 borderBottom: index === achievements.length - 1 ? 'none' : '1px solid',
                 borderColor: tokens.border,
@@ -56,7 +51,7 @@ export function Highlights() {
               >
                 {item.index}
               </Typography>
-              <Typography sx={{ color: tokens.muted, fontSize: 16, lineHeight: { xs: '24px', lg: '26px' } }}>
+              <Typography sx={{ color: tokens.muted, fontSize: 16, lineHeight: { xs: '24px', md: '24px', lg: '26px' } }}>
                 {'emphasis' in item ? (
                   <>
                     {item.before}

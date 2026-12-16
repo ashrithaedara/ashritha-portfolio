@@ -4,6 +4,14 @@ import { ColorModeProvider } from './color-mode'
 import App from './App'
 import './index.css'
 
+if (import.meta.env.DEV) {
+  void import('@locator/runtime').then(({ default: setupLocatorUI }) => {
+    setupLocatorUI({
+      editor: { kind: 'target', id: 'cursor' },
+    })
+  })
+}
+
 const root = document.getElementById('root')
 if (!root) {
   throw new Error('Root element was not found')

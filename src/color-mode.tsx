@@ -1,6 +1,8 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { CssBaseline, ThemeProvider } from '@mui/material'
 import { createPortfolioTheme } from './theme'
+import { darkTokens } from './theme.dark'
+import { lightTokens } from './theme.light'
 
 type Mode = 'light' | 'dark'
 
@@ -28,7 +30,7 @@ export function ColorModeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.style.colorScheme = mode
     const meta = document.querySelector('meta[name="theme-color"]')
-    const color = mode === 'dark' ? '#0c1423' : '#f9fafc'
+    const color = mode === 'dark' ? darkTokens.bg : lightTokens.bg
     if (meta) {
       meta.setAttribute('content', color)
     } else {

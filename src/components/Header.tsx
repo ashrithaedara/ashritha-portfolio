@@ -1,7 +1,9 @@
-import { Box, Button, Typography } from '@mui/material'
+import { useState } from 'react'
+import { Box, Button, Drawer, Typography } from '@mui/material'
+import portrait from '../assets/portrait.png'
 import { navItems, profile } from '../content'
 import { useColorMode } from '../color-mode'
-import { mono, useTokens } from '../theme'
+import { useTokens } from '../theme'
 import { DesignIcon } from './icons'
 import { focusRing, frameSx } from './ui'
 
@@ -9,6 +11,7 @@ export function Header({ active }: { active: string }) {
   const tokens = useTokens()
   const { mode, toggleColorMode } = useColorMode()
   const switchingTo = mode === 'dark' ? 'light' : 'dark'
+  const [menuOpen, setMenuOpen] = useState(false)
 
   return (
     <Box
@@ -26,10 +29,10 @@ export function Header({ active }: { active: string }) {
         sx={{
           ...frameSx,
           display: 'flex',
-          flexDirection: { xs: 'column', lg: 'row' },
-          alignItems: { lg: 'center' },
-          gap: { xs: 0, lg: 3 },
-          minHeight: { lg: 76 },
+          flexDirection: { xs: 'column', md: 'row' },
+          alignItems: { md: 'center' },
+          gap: { xs: 0, md: 1.5, lg: 3 },
+          minHeight: { md: 64, lg: 76 },
           py: { xs: 1, lg: 1 },
         }}
       >
@@ -57,22 +60,24 @@ export function Header({ active }: { active: string }) {
             }}
           >
             <Box
+              component="img"
+              src={portrait}
+              alt=""
+              draggable={false}
               sx={{
                 width: 36,
                 height: 36,
+                minWidth: 36,
+                minHeight: 36,
+                flexShrink: 0,
                 borderRadius: '6px',
-                bgcolor: tokens.brand,
-                color: tokens.strong === '#17243a' ? '#f9fafc' : '#f2f6fe',
-                display: 'grid',
-                placeItems: 'center',
-                fontFamily: mono,
-                fontWeight: 500,
-                fontSize: 14,
-                lineHeight: '20px',
+                objectFit: 'cover',
+                display: 'block',
+                userSelect: 'none',
+                WebkitUserDrag: 'none',
+                pointerEvents: 'none',
               }}
-            >
-              {profile.initials}
-            </Box>
+            />
             <Typography sx={{ fontWeight: 600, fontSize: 14, lineHeight: '20px', color: 'inherit' }}>
               {profile.name}
             </Typography>
@@ -80,7 +85,29 @@ export function Header({ active }: { active: string }) {
 
           <Box sx={{ display: { xs: 'flex', lg: 'none' }, alignItems: 'center', gap: 1 }}>
             <ThemeToggle label={switchingTo} onClick={toggleColorMode} compact />
-            <ConnectLink />
+            <Button
+              onClick={() => setMenuOpen(true)}
+              aria-label="Open menu"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation"
+              sx={{
+                minWidth: 44,
+                width: 44,
+                height: 44,
+                p: 0,
+                borderRadius: '6px',
+                border: '1px solid',
+                borderColor: tokens.border,
+                bgcolor: tokens.card,
+                color: tokens.heading,
+                '&:hover': { bgcolor: tokens.card, borderColor: tokens.accent },
+                ...focusRing(tokens.accent),
+              }}
+            >
+              <Box component="svg" viewBox="0 0 24 24" aria-hidden sx={{ width: 20, height: 20, display: 'block' }}>
+                <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+              </Box>
+            </Button>
           </Box>
         </Box>
 
@@ -88,11 +115,11 @@ export function Header({ active }: { active: string }) {
           component="nav"
           aria-label="Main navigation"
           sx={{
-            display: 'flex',
+            display: { xs: 'none', lg: 'flex' },
             alignItems: 'center',
-            justifyContent: { xs: 'space-between', lg: 'center' },
-            gap: { lg: 1 },
-            flex: { lg: 1 },
+            justifyContent: 'center',
+            gap: { md: 0.5, lg: 1 },
+            flex: 1,
           }}
         >
           {navItems.map((item) => {
@@ -130,6 +157,77 @@ export function Header({ active }: { active: string }) {
           <ConnectLink />
         </Box>
       </Box>
+
+      <Drawer
+        anchor="right"
+        open={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        slotProps={{
+          paper: {
+            id: 'mobile-navigation',
+            sx: {
+              width: 'min(320px, 100%)',
+              bgcolor: tokens.card,
+              color: tokens.text,
+              backgroundImage: 'none',
+              p: '20px',
+            },
+          },
+        }}
+      >
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: '12px' }}>
+          <Typography sx={{ fontWeight: 600, fontSize: 14, color: tokens.heading }}>Menu</Typography>
+          <Button
+            onClick={() => setMenuOpen(false)}
+            aria-label="Close menu"
+            sx={{
+              minWidth: 44,
+              height: 44,
+              px: '12px',
+              borderRadius: '6px',
+              border: '1px solid',
+              borderColor: tokens.border,
+              color: tokens.heading,
+              '&:hover': { bgcolor: 'transparent', borderColor: tokens.accent },
+              ...focusRing(tokens.accent),
+            }}
+          >
+            Close
+          </Button>
+        </Box>
+        <Box component="nav" aria-label="Mobile navigation" sx={{ display: 'flex', flexDirection: 'column' }}>
+          {navItems.map((item) => {
+            const current = active === item.href.slice(1)
+            return (
+              <Box
+                key={item.href}
+                component="a"
+                href={item.href}
+                aria-current={current ? 'true' : undefined}
+                onClick={() => setMenuOpen(false)}
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  minHeight: 44,
+                  px: 1,
+                  borderRadius: '6px',
+                  color: current ? tokens.heading : tokens.muted,
+                  textDecoration: 'none',
+                  fontSize: 16,
+                  lineHeight: '24px',
+                  '&:hover': { color: tokens.heading },
+                  ...focusRing(tokens.accent),
+                }}
+              >
+                {item.label}
+              </Box>
+            )
+          })}
+        </Box>
+        <Box sx={{ mt: '16px' }}>
+          <ConnectLink onClick={() => setMenuOpen(false)} />
+        </Box>
+      </Drawer>
     </Box>
   )
 }
@@ -173,11 +271,12 @@ function ThemeToggle({
   )
 }
 
-function ConnectLink() {
+function ConnectLink({ onClick }: { onClick?: () => void }) {
   const tokens = useTokens()
   return (
     <Button
       href="#contact"
+      onClick={onClick}
       sx={{
         height: 44,
         px: '12px',
