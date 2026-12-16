@@ -1,7 +1,8 @@
 import { Box, Button, Typography } from '@mui/material'
+import portrait from '../assets/portrait.png'
 import { navItems, profile } from '../content'
 import { useColorMode } from '../color-mode'
-import { mono, useTokens } from '../theme'
+import { useTokens } from '../theme'
 import { DesignIcon } from './icons'
 import { focusRing, frameSx } from './ui'
 
@@ -26,10 +27,10 @@ export function Header({ active }: { active: string }) {
         sx={{
           ...frameSx,
           display: 'flex',
-          flexDirection: { xs: 'column', lg: 'row' },
-          alignItems: { lg: 'center' },
-          gap: { xs: 0, lg: 3 },
-          minHeight: { lg: 76 },
+          flexDirection: { xs: 'column', md: 'row' },
+          alignItems: { md: 'center' },
+          gap: { xs: 0, md: 1.5, lg: 3 },
+          minHeight: { md: 64, lg: 76 },
           py: { xs: 1, lg: 1 },
         }}
       >
@@ -57,28 +58,30 @@ export function Header({ active }: { active: string }) {
             }}
           >
             <Box
+              component="img"
+              src={portrait}
+              alt=""
+              draggable={false}
               sx={{
                 width: 36,
                 height: 36,
+                minWidth: 36,
+                minHeight: 36,
+                flexShrink: 0,
                 borderRadius: '6px',
-                bgcolor: tokens.brand,
-                color: tokens.strong === '#17243a' ? '#f9fafc' : '#f2f6fe',
-                display: 'grid',
-                placeItems: 'center',
-                fontFamily: mono,
-                fontWeight: 500,
-                fontSize: 14,
-                lineHeight: '20px',
+                objectFit: 'cover',
+                display: 'block',
+                userSelect: 'none',
+                WebkitUserDrag: 'none',
+                pointerEvents: 'none',
               }}
-            >
-              {profile.initials}
-            </Box>
+            />
             <Typography sx={{ fontWeight: 600, fontSize: 14, lineHeight: '20px', color: 'inherit' }}>
               {profile.name}
             </Typography>
           </Box>
 
-          <Box sx={{ display: { xs: 'flex', lg: 'none' }, alignItems: 'center', gap: 1 }}>
+          <Box sx={{ display: { xs: 'flex', md: 'none' }, alignItems: 'center', gap: 1 }}>
             <ThemeToggle label={switchingTo} onClick={toggleColorMode} compact />
             <ConnectLink />
           </Box>
@@ -90,9 +93,9 @@ export function Header({ active }: { active: string }) {
           sx={{
             display: 'flex',
             alignItems: 'center',
-            justifyContent: { xs: 'space-between', lg: 'center' },
-            gap: { lg: 1 },
-            flex: { lg: 1 },
+            justifyContent: { xs: 'space-between', md: 'center' },
+            gap: { md: 0.5, lg: 1 },
+            flex: { md: 1 },
           }}
         >
           {navItems.map((item) => {
@@ -125,7 +128,7 @@ export function Header({ active }: { active: string }) {
           })}
         </Box>
 
-        <Box sx={{ display: { xs: 'none', lg: 'flex' }, alignItems: 'center', gap: 1, flexShrink: 0 }}>
+        <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 1, flexShrink: 0 }}>
           <ThemeToggle label={switchingTo} onClick={toggleColorMode} />
           <ConnectLink />
         </Box>

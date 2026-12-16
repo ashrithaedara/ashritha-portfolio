@@ -12,17 +12,17 @@ export function Contact() {
       component="section"
       id="contact"
       aria-labelledby="contact-title"
-      sx={{ scrollMarginTop: { xs: '120px', lg: '92px' }, py: { xs: '44px', lg: '96px' } }}
+      sx={{ scrollMarginTop: { xs: '120px', md: '92px' }, py: { xs: '44px', md: '64px', lg: '96px' } }}
     >
       <Frame>
         <Box
           sx={{
             bgcolor: tokens.cta,
             borderRadius: '12px',
-            p: { xs: '22px', lg: '48px 56px' },
+            p: { xs: '22px', md: '28px', lg: '48px 56px' },
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 1.7fr) minmax(280px, 340px)' },
-            gap: { xs: '20px', lg: '32px' },
+            gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 1.2fr) minmax(220px, 280px)', lg: 'minmax(0, 1.7fr) minmax(280px, 340px)' },
+            gap: { xs: '20px', md: '24px', lg: '32px' },
             alignItems: 'center',
           }}
         >
@@ -49,14 +49,14 @@ export function Contact() {
                 fontFamily: manrope,
                 fontWeight: 600,
                 color: tokens.ctaHeading,
-                fontSize: { xs: 33, lg: 48 },
-                lineHeight: { xs: '38px', lg: '52px' },
+                fontSize: { xs: 33, md: 36, lg: 48 },
+                lineHeight: { xs: '38px', md: '42px', lg: '52px' },
                 letterSpacing: '-1.2px',
               }}
             >
               Let’s build something great together.
             </Typography>
-            <Typography sx={{ mt: '16px', color: tokens.ctaMuted, fontSize: { xs: 15, lg: 16 }, lineHeight: { xs: '23px', lg: '24px' } }}>
+            <Typography sx={{ mt: '16px', color: tokens.ctaMuted, fontSize: { xs: 15, md: 15, lg: 16 }, lineHeight: { xs: '23px', md: '23px', lg: '24px' } }}>
               For opportunities or questions about my work, send me a message.
             </Typography>
           </Box>

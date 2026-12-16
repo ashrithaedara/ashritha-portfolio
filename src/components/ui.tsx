@@ -1,10 +1,21 @@
 import { Box, Typography, type SxProps, type Theme } from '@mui/material'
 import type { ReactNode } from 'react'
-import { manrope, mono, useTokens } from '../theme'
+import { inter, manrope, mono, useTokens } from '../theme'
 
 export const frameSx = {
   width: 'min(1100px, calc(100% - 48px))',
   mx: 'auto',
+} as const
+
+export const splitColumns = {
+  display: 'grid',
+  gridTemplateColumns: {
+    xs: '1fr',
+    md: 'minmax(200px, 280px) minmax(0, 1fr)',
+    lg: 'minmax(240px, 420px) minmax(0, 1fr)',
+  },
+  gap: { xs: '20px', md: '28px', lg: '48px' },
+  alignItems: 'start',
 } as const
 
 export function Frame({ children, sx }: { children: ReactNode; sx?: SxProps<Theme> }) {
@@ -50,9 +61,9 @@ export function SectionTitle({
         fontWeight: 600,
         color: tokens.heading,
         letterSpacing: compact ? '-1px' : '-1.1px',
-        fontSize: { xs: 32, lg: compact ? 40 : 44 },
-        lineHeight: { xs: '37px', lg: compact ? '45px' : '49px' },
-        maxWidth: compact ? { xs: 'none', lg: 280 } : undefined,
+        fontSize: { xs: 32, md: compact ? 36 : 40, lg: compact ? 40 : 44 },
+        lineHeight: { xs: '37px', md: compact ? '42px' : '46px', lg: compact ? '45px' : '49px' },
+        maxWidth: compact ? { xs: 'none', md: 240, lg: 280 } : undefined,
       }}
     >
       {children}
@@ -80,7 +91,7 @@ export function Tag({
         borderColor: tokens.border,
         bgcolor: skill ? tokens.skill : tokens.chip,
         color: tokens.heading,
-        fontFamily: '"Inter", sans-serif',
+        fontFamily: inter,
         fontWeight: skill ? 500 : 400,
         fontSize: 14,
         lineHeight: '20px',

@@ -12,13 +12,17 @@ export function Hero() {
       component="section"
       id="about"
       aria-labelledby="about-title"
-      sx={{ scrollMarginTop: { xs: '120px', lg: '92px' }, py: { xs: '42px', lg: '112px' } }}
+      sx={{ scrollMarginTop: { xs: '120px', md: '92px' }, py: { xs: '42px', md: '64px', lg: '90px' } }}
     >
       <Frame
         sx={{
           display: 'grid',
-          gridTemplateColumns: { xs: '1fr', lg: 'minmax(0, 1.6fr) minmax(320px, 400px)' },
-          gap: { xs: '26px', lg: '64px' },
+          gridTemplateColumns: {
+            xs: '1fr',
+            md: 'minmax(0, 1.35fr) minmax(240px, 320px)',
+            lg: 'minmax(0, 1.6fr) minmax(320px, 400px)',
+          },
+          gap: { xs: '26px', md: '28px', lg: '64px' },
           alignItems: 'center',
         }}
       >
@@ -44,13 +48,13 @@ export function Hero() {
             id="about-title"
             component="h1"
             sx={{
-              mt: { xs: '13px', lg: '20px' },
+              mt: { xs: '13px', md: '16px', lg: '20px' },
               fontFamily: manrope,
               fontWeight: 800,
               color: tokens.heading,
-              fontSize: { xs: 43, lg: 69 },
-              lineHeight: { xs: '49px', lg: '71px' },
-              letterSpacing: { xs: '-2.4px', lg: '-3.8px' },
+              fontSize: { xs: 43, md: 52, lg: 69 },
+              lineHeight: { xs: '49px', md: '56px', lg: '71px' },
+              letterSpacing: { xs: '-2.4px', md: '-2.8px', lg: '-3.8px' },
             }}
           >
             {profile.name}
@@ -58,7 +62,7 @@ export function Hero() {
 
           <Typography
             sx={{
-              mt: { xs: '13px', lg: '20px' },
+              mt: { xs: '13px', md: '16px', lg: '20px' },
               fontWeight: 500,
               color: tokens.accent,
               fontSize: { xs: 15, lg: 16 },
@@ -70,17 +74,17 @@ export function Hero() {
 
           <Typography
             sx={{
-              mt: { xs: '13px', lg: '16px' },
+              mt: { xs: '13px', md: '14px', lg: '16px' },
               maxWidth: 630,
               color: tokens.muted,
-              fontSize: { xs: 16, lg: 18 },
-              lineHeight: { xs: '25px', lg: '29.25px' },
+              fontSize: { xs: 16, md: 16, lg: 18 },
+              lineHeight: { xs: '25px', md: '26px', lg: '29.25px' },
             }}
           >
             {profile.summary}
           </Typography>
 
-          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '12px', mt: { xs: '18px', lg: '24px' } }}>
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '12px', mt: { xs: '18px', md: '20px', lg: '24px' } }}>
             <Button
               href="#projects"
               sx={{
@@ -130,7 +134,7 @@ export function Hero() {
             borderColor: tokens.border,
             borderRadius: '12px',
             boxShadow: tokens.shadow,
-            p: { xs: '22px', lg: '32px' },
+            p: { xs: '22px', md: '24px', lg: '32px' },
           }}
         >
           <Typography
@@ -146,7 +150,7 @@ export function Hero() {
           >
             Developer profile
           </Typography>
-          <Typography sx={{ mt: { xs: '16px', lg: '36px' }, fontWeight: 600, fontSize: 14, color: tokens.accent }}>
+          <Typography sx={{ mt: { xs: '16px', md: '24px', lg: '36px' }, fontWeight: 600, fontSize: 14, color: tokens.accent }}>
             {profile.specialtyLabel}
           </Typography>
           <Typography
@@ -156,8 +160,8 @@ export function Hero() {
               fontFamily: manrope,
               fontWeight: 600,
               color: tokens.heading,
-              fontSize: { xs: 27, lg: 28 },
-              lineHeight: { xs: '33px', lg: '42px' },
+              fontSize: { xs: 27, md: 26, lg: 28 },
+              lineHeight: { xs: '33px', md: '34px', lg: '42px' },
               letterSpacing: '-0.7px',
             }}
           >
@@ -185,7 +189,7 @@ export function Hero() {
           </Box>
           <Box
             sx={{
-              mt: { xs: '16px', lg: '36px' },
+              mt: { xs: '16px', md: '24px', lg: '36px' },
               pt: '20px',
               borderTop: '1px solid',
               borderColor: tokens.border,
