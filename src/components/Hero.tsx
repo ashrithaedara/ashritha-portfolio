@@ -124,6 +124,34 @@ export function Hero() {
               <DesignIcon name="arrowSecondary" />
             </Button>
           </Box>
+
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: '8px 16px', mt: '16px' }}>
+            <Box
+              component="a"
+              href={`mailto:${profile.email}`}
+              sx={{ color: tokens.heading, fontSize: 14, lineHeight: '20px', textDecoration: 'none', '&:hover': { color: tokens.accent }, ...focusRing(tokens.accent) }}
+            >
+              {profile.email}
+            </Box>
+            <Box
+              component="a"
+              href={profile.linkedinUrl}
+              target="_blank"
+              rel="noreferrer"
+              sx={{ color: tokens.heading, fontSize: 14, lineHeight: '20px', textDecoration: 'none', '&:hover': { color: tokens.accent }, ...focusRing(tokens.accent) }}
+            >
+              LinkedIn
+            </Box>
+            <Box
+              component="a"
+              href={profile.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              sx={{ color: tokens.heading, fontSize: 14, lineHeight: '20px', textDecoration: 'none', '&:hover': { color: tokens.accent }, ...focusRing(tokens.accent) }}
+            >
+              GitHub
+            </Box>
+          </Box>
         </Box>
 
         <Box

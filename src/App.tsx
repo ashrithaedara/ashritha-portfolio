@@ -3,15 +3,16 @@ import { Box } from '@mui/material'
 import { useTokens } from './theme'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
-import { Projects } from './components/Projects'
+import { Experience } from './components/Experience'
 import { Skills } from './components/Skills'
+import { Projects } from './components/Projects'
 import { Education } from './components/Education'
 import { Highlights } from './components/Highlights'
 import { Contact } from './components/Contact'
 import { Footer } from './components/Footer'
 import { focusRing } from './components/ui'
 
-const sections = ['about', 'projects', 'skills', 'contact']
+const sections = ['about', 'experience', 'skills', 'projects', 'education', 'achievements', 'contact']
 
 export default function App() {
   const tokens = useTokens()
@@ -62,8 +63,9 @@ export default function App() {
       <Header active={active} />
       <Box component="main">
         <Hero />
-        <Projects />
+        <Experience />
         <Skills />
+        <Projects />
         <Education />
         <Highlights />
         <Contact />

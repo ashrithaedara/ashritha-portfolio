@@ -29,7 +29,7 @@ export function Projects() {
           }}
         >
           <Box>
-            <Eyebrow>Selected Work</Eyebrow>
+            <Eyebrow>04 / Selected Work</Eyebrow>
             <SectionTitle id="projects-title">Projects worth exploring.</SectionTitle>
           </Box>
           <Typography sx={{ maxWidth: 256, color: tokens.muted, fontSize: { xs: 15, lg: 14 }, lineHeight: '23px' }}>
@@ -41,7 +41,7 @@ export function Projects() {
           sx={{
             mt: { xs: '24px', lg: '28px' },
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+            gridTemplateColumns: '1fr',
             gap: { xs: '16px', md: '16px', lg: '24px' },
           }}
         >

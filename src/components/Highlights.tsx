@@ -9,8 +9,10 @@ export function Highlights() {
   return (
     <Box
       component="section"
+      id="achievements"
       aria-labelledby="highlights-title"
       sx={{
+        scrollMarginTop: { xs: '120px', md: '92px' },
         bgcolor: tokens.band,
         borderTop: '1px solid',
         borderBottom: '1px solid',

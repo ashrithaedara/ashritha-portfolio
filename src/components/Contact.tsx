@@ -64,6 +64,7 @@ export function Contact() {
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             <ContactLink kicker="Email" label={profile.email} href={`mailto:${profile.email}`} />
             <ContactLink kicker="LinkedIn" label={profile.linkedinLabel} href={profile.linkedinUrl} external />
+            <ContactLink kicker="GitHub" label={profile.githubLabel} href={profile.githubUrl} external />
           </Box>
         </Box>
       </Frame>

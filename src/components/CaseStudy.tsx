@@ -172,6 +172,17 @@ function CaseStudyBody({
         <Typography sx={{ mt: '4px', color: tokens.accent, fontSize: 14, lineHeight: '22px' }}>{study.focus}</Typography>
       </Section>
 
+      <Section label="Outcomes">
+        <Box component="ul" sx={{ m: 0, p: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          {study.outcomes.map((item) => (
+            <Box key={item} component="li" sx={{ display: 'flex', gap: '12px' }}>
+              <Box aria-hidden sx={{ width: 8, height: 8, mt: '8px', borderRadius: '999px', bgcolor: tokens.accent, flexShrink: 0 }} />
+              <Typography sx={{ color: tokens.text, fontSize: 15, lineHeight: '24px' }}>{item}</Typography>
+            </Box>
+          ))}
+        </Box>
+      </Section>
+
       <Section label="What I worked on">
         <Box component="ul" sx={{ m: 0, p: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {study.contributions.map((item) => (

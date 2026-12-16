@@ -7,7 +7,12 @@ export function Education() {
   const tokens = useTokens()
 
   return (
-    <Box component="section" aria-labelledby="education-title" sx={{ py: { xs: '44px', md: '56px', lg: '72px' } }}>
+    <Box
+      component="section"
+      id="education"
+      aria-labelledby="education-title"
+      sx={{ scrollMarginTop: { xs: '120px', md: '92px' }, py: { xs: '44px', md: '56px', lg: '72px' } }}
+    >
       <Frame sx={splitColumns}>
         <Box>
           <Eyebrow>Academic Background</Eyebrow>

@@ -1,7 +1,7 @@
 import { Box, Typography } from '@mui/material'
-import { experience, skillGroups } from '../content'
-import { manrope, mono, useTokens } from '../theme'
-import { Eyebrow, Frame, SectionTitle, splitColumns, TagList } from './ui'
+import { skillGroups } from '../content'
+import { useTokens } from '../theme'
+import { Frame, SectionTitle, splitColumns, TagList } from './ui'
 
 export function Skills() {
   const tokens = useTokens()
@@ -32,7 +32,7 @@ export function Skills() {
                 color: tokens.accent,
               }}
             >
-              02 / What I do
+              03 / What I do
             </Typography>
             <SectionTitle id="skills-title" compact>
               From idea to interface.
@@ -73,53 +73,6 @@ export function Skills() {
           </Box>
         </Box>
       </Frame>
-
-      <Box id="experience" sx={{ borderTop: '1px solid', borderColor: tokens.border, scrollMarginTop: { xs: '120px', md: '92px' } }}>
-        <Frame sx={{ pt: { xs: '36px', md: '40px' }, pb: { xs: '44px', md: '56px', lg: '84px' } }}>
-          <Box sx={splitColumns}>
-            <Box>
-              <Eyebrow>Work Experience</Eyebrow>
-              <SectionTitle>Professional experience</SectionTitle>
-            </Box>
-            <Box>
-              <Typography
-                sx={{
-                  fontFamily: mono,
-                  fontSize: 14,
-                  lineHeight: '20px',
-                  letterSpacing: '0.35px',
-                  color: tokens.accent,
-                }}
-              >
-                {experience.company}
-              </Typography>
-              <Typography
-                component="h3"
-                sx={{
-                  mt: '8px',
-                  fontFamily: manrope,
-                  fontWeight: 600,
-                  color: tokens.heading,
-                  fontSize: { xs: 26, md: 26, lg: 30 },
-                  lineHeight: { xs: '32px', md: '32px', lg: '36px' },
-                  letterSpacing: '-0.75px',
-                }}
-              >
-                {experience.role}
-              </Typography>
-              <Typography sx={{ mt: '8px', color: tokens.heading, fontSize: { xs: 15, md: 15, lg: 16 }, lineHeight: '24px' }}>
-                {experience.focus}
-              </Typography>
-              <Typography sx={{ mt: '16px', maxWidth: 576, color: tokens.muted, fontSize: 14, lineHeight: '22.75px' }}>
-                {experience.summary}
-              </Typography>
-              <Box sx={{ mt: '16px' }}>
-                <TagList items={experience.tags} />
-              </Box>
-            </Box>
-          </Box>
-        </Frame>
-      </Box>
     </Box>
   )
 }

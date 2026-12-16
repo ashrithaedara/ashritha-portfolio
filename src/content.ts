@@ -42,14 +42,19 @@ export const profile = {
     { value: 'React + UI', label: 'Core focus' },
   ],
   email: 'ashritha2k1@gmail.com',
-  linkedinLabel: 'linkedin.com/in/ashritha-edara',
-  linkedinUrl: 'https://www.linkedin.com/in/ashritha-edara',
+  linkedinLabel: 'linkedin.com/in/ashritha-edara-5abbb025a',
+  linkedinUrl: 'https://www.linkedin.com/in/ashritha-edara-5abbb025a',
+  githubLabel: 'github.com/ashrithaedara',
+  githubUrl: 'https://github.com/ashrithaedara',
 }
 
 export const navItems = [
   { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
+  { label: 'Education', href: '#education' },
+  { label: 'Achievements', href: '#achievements' },
   { label: 'Contact', href: '#contact' },
 ] as const
 
@@ -72,25 +77,21 @@ export const projects = [
         'A distributor management portal for onboarding, profile management, and day-to-day operations, backed by REST API integration and AI-assisted development.',
       contributions: [
         'Built responsive React interfaces for distributor onboarding and profile management.',
+        'Built reusable components used across those screens.',
         'Integrated REST APIs to load and update distributor profiles and operational data.',
+        'Debugged and resolved production and user-reported issues in the portal.',
         'Used AI-assisted development to deliver application enhancements for day-to-day distributor operations.',
       ],
+      outcomes: [
+        'Distributor onboarding and profile management run in one responsive interface.',
+        'Profile and operational data load and update through the integrated REST APIs.',
+      ],
     },
-  },
-  {
-    index: '02',
-    kicker: 'Project 02',
-    status: 'Future work',
-    cover: 'Reserved for the next project',
-    title: 'More projects to come',
-    summary: 'This space is reserved for my next case study.',
-    tags: ['Future project'],
-    featured: false,
   },
 ] as const
 
 export const skillGroups = [
-  { label: 'Frontend', items: ['React', 'JavaScript', 'TypeScript', 'Material UI'] },
+  { label: 'Frontend', items: ['React', 'JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'Material UI', 'REST APIs'] },
   { label: 'AI', items: ['Prompt engineering', 'AI-assisted development', 'LLM workflows'] },
   { label: 'Tools', items: ['SQL', 'Git', 'GitHub'] },
   { label: 'Focus', items: ['Responsive UI', 'Component-based development'] },
@@ -101,8 +102,16 @@ export const experience = {
   role: 'Associate Software Engineer',
   focus: 'Front-End Development & Application Enhancement',
   summary:
-    'Built responsive interfaces, used AI-assisted development to deliver application enhancements, and helped resolve production and user-reported issues.',
-  tags: ['React.js', 'TypeScript', 'Material UI', 'AI-assisted development', 'Production Support'],
+    'Build responsive React interfaces, connect them to REST APIs, and support the applications after release.',
+  responsibilities: [
+    'Develop application screens with React.js and TypeScript.',
+    'Build reusable components for those screens.',
+    'Integrate REST APIs and implement responsive layouts.',
+    'Debug and resolve production and user-reported issues.',
+    'Work with cross-functional teams on application enhancements.',
+    'Use AI-assisted development while delivering those enhancements.',
+  ],
+  tags: ['React.js', 'TypeScript', 'Material UI', 'REST APIs', 'AI-assisted development', 'Production Support'],
 }
 
 export const education = {
